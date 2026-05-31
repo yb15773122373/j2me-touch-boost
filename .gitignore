@@ -1,0 +1,9 @@
+.gradle/
+.build/
+build/
+app/build/
+j2me-core/build/
+local.properties
+*.apk
+*.aab
+*.keystore
