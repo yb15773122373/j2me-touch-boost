@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">J2ME Touch Boost</string>
+    <string name="import_game">Import</string>
+    <string name="empty_library">No imported J2ME games yet</string>
+    <string name="delete_game">Delete</string>
+    <string name="unknown_vendor">Unknown</string>
 </resources>

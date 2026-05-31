@@ -9,17 +9,22 @@ import android.view.MotionEvent;
 import android.view.View;
 
 import com.touchboost.core.J2meKeyMapper;
+import com.touchboost.core.J2mePackage;
 import com.touchboost.core.J2meRuntimeBridge;
 
 public class GameSurfaceView extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final TouchControlOverlay overlay;
-    private final J2meRuntimeBridge runtimeBridge;
+    private final J2mePackage j2mePackage;
     private final RectF gameFrame = new RectF();
 
     public GameSurfaceView(Context context, J2meRuntimeBridge runtimeBridge) {
+        this(context, runtimeBridge, null);
+    }
+
+    public GameSurfaceView(Context context, J2meRuntimeBridge runtimeBridge, J2mePackage j2mePackage) {
         super(context);
-        this.runtimeBridge = runtimeBridge;
+        this.j2mePackage = j2mePackage;
         this.overlay = new TouchControlOverlay(new J2meKeyMapper(), runtimeBridge);
         setFocusable(true);
         setKeepScreenOn(true);
@@ -82,11 +87,25 @@ public class GameSurfaceView extends View {
         paint.setStyle(Paint.Style.FILL);
         paint.setTextAlign(Paint.Align.CENTER);
         paint.setColor(Color.rgb(220, 230, 238));
-        paint.setTextSize(28f);
-        canvas.drawText("J2ME SCREEN", gameFrame.centerX(), gameFrame.centerY() - 12f, paint);
+        paint.setTextSize(26f);
+        canvas.drawText(title(), gameFrame.centerX(), gameFrame.centerY() - 30f, paint);
 
         paint.setTextSize(16f);
         paint.setColor(Color.rgb(138, 151, 166));
-        canvas.drawText("runtime bridge placeholder", gameFrame.centerX(), gameFrame.centerY() + 20f, paint);
+        canvas.drawText(subtitle(), gameFrame.centerX(), gameFrame.centerY() + 2f, paint);
+
+        paint.setTextSize(14f);
+        canvas.drawText("runtime bridge placeholder", gameFrame.centerX(), gameFrame.centerY() + 30f, paint);
+    }
+
+    private String title() {
+        return j2mePackage == null ? "J2ME SCREEN" : j2mePackage.name;
+    }
+
+    private String subtitle() {
+        if (j2mePackage == null) {
+            return "no game selected";
+        }
+        return j2mePackage.vendor + " · " + j2mePackage.version;
     }
 }
